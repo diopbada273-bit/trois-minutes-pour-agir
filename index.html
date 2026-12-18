@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Trois minutes pour agir</title>
-<meta name="claude:search" content="Jeu de révision des gestes de premiers secours en français, jouable sur téléphone. On choisit une situation à la maison ou au travail, puis la bonne réaction à chaque étape (protéger, examiner, faire alerter, secourir) avec un chrono de trois minutes. Grandes scènes illustrées sur fond jaune, musique et effets sonores à couper d’un bouton. Serious game, quiz secourisme, SST.">
+<meta name="claude:search" content="Jeu de révision des gestes de premiers secours en français, anglais, arabe, chinois et wolof, avec lecture à voix haute, jouable sur téléphone. On choisit une situation à la maison ou au travail, puis la bonne réaction à chaque étape (protéger, examiner, faire alerter, secourir) avec un chrono de trois minutes. Grandes scènes illustrées sur fond jaune, musique et effets sonores à couper d’un bouton. Serious game, quiz secourisme, SST.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-p{margin:0}svg{display:block;width:100%;height:auto}
+p{margin:0}html:is([lang=ar],[lang=zh]) :is(h1,h2,h3,b,.big,#clock){font-weight:800}small{display:block;font:400 14px/1.35 Figtree,sans-serif;opacity:.85;margin-top:3px}svg{display:block;width:100%;height:auto}
 button{font:800 17px/1.3 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:48px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);padding:10px 16px}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .wrap{max-width:1080px;margin:auto;padding:20px max(16px,4vw)}
@@ -20,42 +20,47 @@ button{font:800 17px/1.3 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 <style>
 .hero{border-bottom:4px solid var(--ink);background:#8fd3f0}.hero svg{max-height:46vh}
 h1{font-size:clamp(36px,8vw,52px)}.intro{max-width:56ch;margin:10px 0 18px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.langs button{min-height:44px;padding:6px 13px;font-size:16px;border-radius:22px}.langs [aria-pressed=true]{background:var(--blue);color:#fff}#brouillon{background:var(--paper);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:15px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
-.cards button{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
-.cards span{padding:12px 16px 14px;display:block;width:100%;border-top:3px solid var(--ink)}
+.cards button{padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column}
+.cards button>span{padding:12px 16px 14px;display:block;width:100%;border-top:3px solid var(--ink)}
 .cards b{display:block;font:400 22px/1.15 "Lilita One",Figtree,sans-serif}.cards i{font:400 15px/1.4 Figtree,sans-serif}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px}.tabs+.chk{margin-top:10px}.chk input{width:22px;height:22px;accent-color:var(--ink)}
 .memo{background:var(--ink);color:#fff;margin-top:20px}.memo h2{font-size:32px;margin-bottom:16px}
 .memo ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 26px}
 .memo h3{font-size:23px;color:var(--sun)}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:26px;padding-top:20px;border-top:2px solid #ffffff55}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:14px}.nf{margin-top:26px;padding-top:20px;border-top:2px solid #ffffff55}
 .nums b{display:block;font:400 40px/1 "Lilita One",Figtree,sans-serif}
 .foot{font-size:15px}.foot p+p{margin-top:8px}.foot a{color:inherit}
 </style>
 <div class="hero" id="heroart"></div>
 <div class="wrap">
-<h1>Trois minutes pour agir</h1>
-<p class="intro">Quelqu’un est en danger devant toi. Choisis le bon geste à chaque étape, avant la fin du chrono.</p>
-<div class="tabs" role="group" aria-label="Choisir le mode"><button id="m-maison">À la maison</button><button id="m-pro">Au travail</button></div>
-<label class="chk"><input type="checkbox" id="nochrono"> Jouer sans chrono</label>
-<label class="chk"><input type="checkbox" id="son" checked> Musique et sons</label>
+<div class="langs" id="langs" role="group" aria-label="Langue, language, لغة, 语言"></div>
+<p id="brouillon" hidden>Wolof : traduction provisoire, à relire. Le français reste affiché sous chaque phrase et c’est lui qui est lu à voix haute.</p>
+<h1 data-t="h1">Trois minutes pour agir</h1>
+<p class="intro" data-t="intro">Quelqu’un est en danger devant toi. Choisis le bon geste à chaque étape, avant la fin du chrono.</p>
+<div class="tabs" role="group" aria-label="Choisir le mode"><button id="m-maison" data-t="maison">À la maison</button><button id="m-pro" data-t="pro">Au travail</button></div>
+<label class="chk"><input type="checkbox" id="nochrono"> <span data-t="nochrono">Jouer sans chrono</span></label>
+<label class="chk"><input type="checkbox" id="son" checked> <span data-t="son">Musique et sons</span></label>
+<label class="chk"><input type="checkbox" id="lire"> <span data-t="lire">Lire toutes les phrases à voix haute</span></label>
 <div class="cards" id="cards"></div>
 </div>
 <section class="memo"><div class="wrap">
-<h2>Les 4 actions à retenir</h2>
+<h2 data-t="memo">Les 4 actions à retenir</h2>
 <ol>
-<li><h3>Protéger</h3><p>Toi d’abord, puis les autres, puis la victime. Supprime le danger, sinon isole-le.</p></li>
-<li><h3>Examiner</h3><p>Saigne-t-elle beaucoup ? S’étouffe-t-elle ? Répond-elle ? Respire-t-elle ?</p></li>
-<li><h3>Faire alerter</h3><p>Le lieu exact, ce qui s’est passé, l’état de la victime. Ne raccroche jamais le premier.</p></li>
-<li><h3>Secourir</h3><p>Fais le geste adapté, puis surveille la victime jusqu’à l’arrivée des secours.</p></li>
+<li><h3 data-t="P">Protéger</h3><p data-t="Pd">Toi d’abord, puis les autres, puis la victime. Supprime le danger, sinon isole-le.</p></li>
+<li><h3 data-t="E">Examiner</h3><p data-t="Ed">Saigne-t-elle beaucoup ? S’étouffe-t-elle ? Répond-elle ? Respire-t-elle ?</p></li>
+<li><h3 data-t="A">Faire alerter</h3><p data-t="Ad">Le lieu exact, ce qui s’est passé, l’état de la victime. Ne raccroche jamais le premier.</p></li>
+<li><h3 data-t="S">Secourir</h3><p data-t="Sd">Fais le geste adapté, puis surveille la victime jusqu’à l’arrivée des secours.</p></li>
 </ol>
-<div class="nums"><p><b>15</b>SAMU</p><p><b>18</b>Pompiers</p><p><b>112</b>Urgences en Europe</p><p><b>114</b>Sourds et malentendants, par SMS</p></div>
+<h3 class="nf" data-t="fr">Numéros d’urgence en France</h3>
+<div class="nums"><p><b>15</b><span data-t="n15">SAMU</span></p><p><b>18</b><span data-t="n18">Pompiers</span></p><p><b>112</b><span data-t="n112">Urgences en Europe</span></p><p><b>114</b><span data-t="n114">Sourds et malentendants, par SMS</span></p></div>
 </div></section>
 <div class="wrap foot">
-<p><strong>Urgence réelle ? Quitte le jeu et appelle le 15, le 18 ou le 112.</strong></p>
-<p>Prototype de révision, à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST. Principaux gestes comparés à la brochure INRS ED 4085, révisée en mars 2026. Projet indépendant de l’INRS.</p>
+<p><strong data-t="urg">Urgence réelle en France ? Quitte le jeu et appelle le 15, le 18 ou le 112.</strong></p>
+<p data-t="foot">Prototype de révision, à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST.</p><p lang="fr" dir="ltr">Principaux gestes comparés à la brochure INRS ED 4085, révisée en mars 2026. Projet indépendant de l’INRS.</p>
 </div>
 </main>
 
@@ -71,15 +76,15 @@ h1{font-size:clamp(36px,8vw,52px)}.intro{max-width:56ch;margin:10px 0 18px}
 .q{padding:16px max(16px,4vw) 32px}
 #act{display:inline-block;background:var(--blue);color:#fff;font-weight:800;border-radius:8px;padding:3px 12px}
 #ask{font:800 20px/1.35 Figtree,sans-serif;margin:10px 0 14px}
-#opts{display:grid;gap:10px}#opts button{text-align:left;font-weight:600}
+#opts{display:grid;gap:10px}.o{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}.o>button:first-child.read,#opts .read{outline:4px solid var(--blue)}.hp{display:grid;place-items:center;padding:6px;border-radius:50%;width:48px;height:48px;align-self:center}.hp svg{width:24px}#hear{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;margin:0 0 14px}#hear svg{width:24px}#ask.read,#fb.read{outline:4px solid var(--blue);outline-offset:4px;border-radius:6px}#nov{margin-bottom:12px;font-size:15px}#opts button{text-align:start;font-weight:600}
 #opts button:disabled{cursor:default}#opts .good{background:var(--ok);color:#fff}#opts .bad{background:#f3dcd2;text-decoration:line-through;color:#6b3a34}
 #fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff}#fb b{font:400 22px/1.2 "Lilita One",Figtree,sans-serif;display:block;margin-bottom:4px}
 #next{margin-top:12px;width:100%;background:var(--red);color:#fff}
 @media(min-width:860px){.game{grid-template-columns:1.1fr 1fr;padding:28px 4vw;gap:28px}#scene{border:4px solid var(--ink);border-radius:20px;overflow:hidden;align-self:start}.q{padding:0}}
 </style>
-<div class="bar"><button id="quit">Quitter</button><strong id="sname"></strong><span id="clock" role="timer">3:00</span><button id="mute" aria-label="Musique et sons" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M17 8.5q3 3.500 0 7M19.500 5.500q5.500 6.500 0 13"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
+<div class="bar"><button id="quit" data-t="quit">Quitter</button><strong id="sname"></strong><span id="clock" role="timer">3:00</span><button id="mute" aria-label="Musique et sons" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M17 8.5q3 3.500 0 7M19.500 5.500q5.500 6.500 0 13"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></div>
 <div class="prog"><div id="pg"></div></div>
-<div class="game"><div id="scene"></div><div class="q"><span id="act"></span><h2 id="ask" tabindex="-1"></h2><div id="opts"></div><div id="fb" role="status" hidden></div><button id="next" hidden>Continuer</button></div></div>
+<div class="game"><div id="scene"></div><div class="q"><span id="act"></span><h2 id="ask" tabindex="-1"></h2><button id="hear"></button><p id="nov" role="status" hidden></p><div id="opts"></div><div id="fb" role="status" hidden></div><button id="next" hidden>Continuer</button></div></div>
 </main>
 
 <main id="end" hidden>
@@ -88,9 +93,10 @@ h1{font-size:clamp(36px,8vw,52px)}.intro{max-width:56ch;margin:10px 0 18px}
 #errs{display:grid;gap:12px;margin:22px 0;padding:0;list-style:none}#errs li{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:14px 16px}#errs b{display:block}
 .acts{display:flex;flex-wrap:wrap;gap:12px}.acts button{flex:1 1 200px}#again{background:var(--red);color:#fff}
 </style>
-<div class="wrap"><h1 id="et" tabindex="-1"></h1><p class="big" id="sc"></p><p id="em"></p><ul id="errs"></ul><div class="acts"><button id="again">Rejouer</button><button id="back">Choisir une autre situation</button></div></div>
+<div class="wrap"><h1 id="et" tabindex="-1"></h1><p class="big" id="sc"></p><p id="em"></p><ul id="errs"></ul><div class="acts"><button id="again" data-t="again">Rejouer</button><button id="back" data-t="back">Choisir une autre situation</button></div></div>
 </main>
 
+<script src="langues/en.js"></script><script src="langues/ar.js"></script><script src="langues/zh.js"></script><script src="langues/wo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),I='#231a3a';
@@ -166,41 +172,62 @@ const beat=()=>{if(!on()||ac.state!=='running')return;if(when<ac.currentTime)whe
 const play=()=>{stopM();step=0;when=0;loop=setInterval(beat,60);beat()},stopM=()=>{clearInterval(loop);loop=0};
 const setSnd=v=>{snd=v;$('son').checked=v;$('mute').setAttribute('aria-pressed',v);try{localStorage.setItem('3min-son',v?'1':'0')}catch{}if(v){wake();if(st&&!st.over)play()}else{stopM();ac?.suspend().catch(()=>{})}};
 document.addEventListener('visibilitychange',()=>{if(ac&&snd)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
+/* --- langues --- */
+const L=window.LANGUES||{},D=document.documentElement,FR={};for(const e of document.querySelectorAll('[data-t]'))FR[e.dataset.t]=e.textContent;
+Object.assign(FR,{best:'Meilleur score : {s} sur {n}',free:'Libre',bad:'Mauvais choix',lose:'Tu perds 15 secondes.',retry:'Essaie autre chose.',good:'Bon geste',next:'Continuer',res:'Voir mon résultat',late:'Le temps est écoulé',perfect:'Sans faute',done:'Victime prise en charge',of:'{s} sur {n}',lateT:'Les bons gestes doivent venir vite. Rejoue pour les rendre automatiques.',some:'Bons gestes trouvés du premier coup',time:'Temps : {t}, pénalités comprises.',listen:'Écouter',novoice:'Ton appareil n’a pas de voix pour cette langue.'});
+let lang='fr';try{lang=localStorage.getItem('3min-langue')||(navigator.language||'fr').slice(0,2)}catch{}if(lang!=='fr'&&!L[lang])lang='fr';
+const t=(k,v={})=>((lang!=='fr'&&L[lang].ui[k])||FR[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]);
+const frg=g=>({n:g.n,d:g.d,q:g.q.map(([,q,ok,w,a,b])=>[q,ok,w,...a,...b])}),loc=g=>lang!=='fr'&&L[lang].g[g.id]||frg(g);
+const two=lang2=>L[lang]?.brouillon?`<small lang="fr">${lang2}</small>`:'';
+const setLang=l=>{lang=l;hush();try{localStorage.setItem('3min-langue',l)}catch{}D.lang=l;D.dir=L[l]?.rtl?'rtl':'ltr';for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);$('brouillon').hidden=!L[l]?.brouillon;
+ $('langs').innerHTML=[['fr','Français'],...Object.entries(L).map(([k,v])=>[k,v.nom])].map(([k,n])=>`<button lang="${k}" data-l="${k}" aria-pressed="${k===l}">${n}</button>`).join('');$('hear').innerHTML=HP+`<span>${t('listen')}</span>`;cards()};
+/* --- lecture à voix haute : voix du téléphone --- */
+const HP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-linejoin="round"/><path d="M17 8.500q3 3.500 0 7M19.500 5.500q5.500 6.500 0 13"/></svg>';
+const syn=window.speechSynthesis;let talk=0,kill=0,keep=[];syn?.getVoices();
+const unmark=()=>document.querySelectorAll('.read').forEach(e=>e.classList.remove('read'));
+const hush=()=>{talk=0;clearTimeout(kill);unmark();if(syn&&(syn.speaking||syn.pending))syn.cancel();if(mus)mus.gain.value=.32};
+const noVoice=()=>{$('nov').textContent=t('novoice')||FR.novoice;$('nov').hidden=false};
+const speak=list=>{hush();$('nov').hidden=true;const code=L[lang]?.voix||'fr-FR',vs=syn?.getVoices()||[],p=code.slice(0,2),vo=vs.find(v=>v.lang.replace('_','-')===code)||vs.find(v=>v.lang.slice(0,2)===p);
+ if(!syn||(vs.length&&!vo))return noVoice();const id=talk=Date.now()+Math.random();if(mus)mus.gain.value=.07;
+ keep=list.map(([x,el],i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=code;if(vo)u.voice=vo;u.rate=.95;u.onstart=()=>{if(talk===id){clearTimeout(kill);unmark();el?.classList.add('read');kill=setTimeout(()=>talk===id&&hush(),30000)}};u.onend=()=>{if(talk===id&&i===list.length-1)hush()};u.onerror=e=>{if(talk===id){hush();if(!/interrupted|canceled/.test(e.error))noVoice()}};return u});
+ keep.forEach(u=>syn.speak(u));kill=setTimeout(()=>{if(talk===id){hush();noVoice()}},4000)};
+const src=()=>L[lang]?.brouillon?frg(G()):loc(G()),row=k=>[1,3,5][k];
+const readAll=()=>{const q=src().q[st.i];speak([[q[0],$('ask')],...st.order.filter(k=>!st.tried.includes(k)).map(k=>[q[row(k)],$('o'+k)])])};
+const readFb=()=>{const q=src().q[st.i],k=st.tried.at(-1),u=x=>L[lang]?.brouillon?FR[x]:t(x);speak([[st.done?u('good')+'. '+q[2]:u('bad')+'. '+q[2+2*k],$('fb')]])};
 /* --- moteur --- */
 let mode='maison',st=null,tick=0,best={};
 try{best=JSON.parse(localStorage.getItem('3min-best'))||{}}catch{}
 const G=()=>games.find(g=>g.id===st.id),show=v=>{for(const i of['home','play','end'])$(i).hidden=i!==v;scrollTo(0,0)};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function cards(){for(const m of['maison','pro'])$('m-'+m).setAttribute('aria-pressed',m===mode);
- $('cards').innerHTML=games.filter(g=>g.m===mode).map(g=>`<button data-g="${g.id}">${art[g.a]()}<span><b>${g.n}</b><i>${g.d}${best[g.id]!=null?`<br><strong>Meilleur score : ${best[g.id]|0} sur ${g.q.length}</strong>`:''}</i></span></button>`).join('')}
-function home(){clearInterval(tick);stopM();st=null;cards();show('home')}
-function clock(){$('clock').textContent=st.free?'Libre':fmt(st.left);$('clock').classList.toggle('low',!st.free&&st.left<=30)}
-function run(){clearInterval(tick);clock();if(st.free||st.done)return;tick=setInterval(()=>{st.left=Math.max(0,st.left-1);clock();if(st.left&&st.left<=30)fx.tick();if(!st.left)finish(true)},1000)}
-function start(id){st={id,i:0,left:180,free:$('nochrono').checked,errs:[],tried:[],done:false,order:null};$('scene').innerHTML=art[G().a]();$('sname').textContent=G().n;show('play');ask();wake();play()}
-function ask(focus=true){const g=G(),[a,q,good,,...bad]=g.q[st.i];$('act').textContent=a;$('ask').textContent=q;$('pg').style.width=st.i/g.q.length*100+'%';
+ $('cards').innerHTML=games.filter(g=>g.m===mode).map(g=>`<button data-g="${g.id}">${art[g.a]()}<span><b>${loc(g).n}</b><i>${loc(g).d}${two(g.d)}${best[g.id]!=null?`<strong style="display:block">${t('best',{s:best[g.id]|0,n:g.q.length})}</strong>`:''}</i></span></button>`).join('')}
+function home(){hush();clearInterval(tick);stopM();st=null;cards();show('home')}
+function clock(){$('clock').textContent=st.free?t('free'):fmt(st.left);$('clock').classList.toggle('low',!st.free&&st.left<=30)}
+function run(){clearInterval(tick);clock();if(st.free||st.done)return;tick=setInterval(()=>{if(talk)return;st.left=Math.max(0,st.left-1);clock();if(st.left&&st.left<=30)fx.tick();if(!st.left)finish(true)},1000)}
+function start(id){st={id,i:0,left:180,free:$('nochrono').checked,errs:[],tried:[],done:false,order:null};$('scene').innerHTML=art[G().a]();$('sname').textContent=loc(G()).n;show('play');ask();wake();play()}
+function ask(focus=true){const g=G(),a=g.q[st.i][0],q=loc(g).q[st.i],f=frg(g).q[st.i];hush();$('nov').hidden=true;$('act').textContent=t({[P]:'P',[E]:'E',[A]:'A',[S]:'S'}[a]);$('ask').innerHTML=q[0]+two(f[0]);$('hear').hidden=st.done;$('pg').style.width=st.i/g.q.length*100+'%';
  if(!st.order)st.order=[0,1,2].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
- const t=[good,...bad.map(b=>b[0])];
- $('opts').innerHTML=st.order.map(k=>`<button id="o${k}" data-k="${k}" class="${st.done&&!k?'good':st.tried.includes(k)?'bad':''}" ${st.done||st.tried.includes(k)?'disabled':''}>${t[k]}</button>`).join('');
+ $('opts').innerHTML=st.order.map(k=>`<div class="o"><button id="o${k}" data-k="${k}" class="${st.done&&!k?'good':st.tried.includes(k)?'bad':''}" ${st.done||st.tried.includes(k)?'disabled':''}>${q[row(k)]}${two(f[row(k)])}</button><button class="hp" data-h="${k}" aria-label="${t('listen')}">${HP}</button></div>`).join('');
  $('fb').hidden=$('next').hidden=true;if(st.done)praise();else if(st.tried.length)blame(st.tried.at(-1));
- if(focus){$('ask').focus({preventScroll:true});scrollTo(0,0)}run()}
-function say(h,t){$('fb').innerHTML='<b></b><span></span>';$('fb').children[0].textContent=h;$('fb').children[1].textContent=t;$('fb').hidden=false}
-function blame(k){say('Mauvais choix',G().q[st.i][3+k][1]+(st.free?'':' Tu perds 15 secondes.')+' Essaie autre chose.')}
-function praise(){const g=G();say('Bon geste',g.q[st.i][3]);$('next').textContent=st.i+1<g.q.length?'Continuer':'Voir mon résultat';$('next').hidden=false;$('pg').style.width=(st.i+1)/g.q.length*100+'%'}
+ if(focus){$('ask').focus({preventScroll:true});scrollTo(0,0);if($('lire').checked)readAll()}else if($('lire').checked)readFb();run()}
+function say(h,x,fr){$('fb').innerHTML=`<b>${h}</b><span>${x}</span>${two(fr)}<button class="hp" id="fbh" aria-label="${t('listen')}" style="color:var(--ink);margin-top:10px">${HP}</button>`;$('fb').hidden=false}
+function blame(k){const i=2+2*k,g=G();say(t('bad'),loc(g).q[st.i][i]+(st.free?'':' '+t('lose'))+' '+t('retry'),frg(g).q[st.i][i])}
+function praise(){const g=G();say(t('good'),loc(g).q[st.i][2],frg(g).q[st.i][2]);$('next').textContent=t(st.i+1<g.q.length?'next':'res');$('next').hidden=false;$('pg').style.width=(st.i+1)/g.q.length*100+'%'}
 function pick(k){wake();if(!loop&&snd)play();const q=G().q[st.i];fx[k?'bad':'good']();if(k){st.tried.push(k);if(!st.errs.some(e=>e===st.i))st.errs.push(st.i);if(!st.free){st.left=Math.max(0,st.left-15);if(!st.left)return finish(true)}}else st.done=true;ask(false);
  (st.done?$('next'):$('fb')).scrollIntoView({block:'nearest'});if(st.done)$('next').focus({preventScroll:true})}
 function next(){if(st.i+1<G().q.length){st.i++;st.tried=[];st.done=false;st.order=null;ask()}else finish(false)}
-function finish(late){clearInterval(tick);const g=G(),n=g.q.length,s=late?Math.max(0,st.i-st.errs.filter(e=>e<st.i).length):n-st.errs.length;st.over=late?2:1;stopM();fx[late?'late':'win']();
+function finish(late){clearInterval(tick);const g=G(),n=g.q.length,s=late?Math.max(0,st.i-st.errs.filter(e=>e<st.i).length):n-st.errs.length;st.over=late?2:1;hush();stopM();fx[late?'late':'win']();
  if(!late){best[g.id]=Math.max(best[g.id]|0,s);try{localStorage.setItem('3min-best',JSON.stringify(best))}catch{}}
- $('et').textContent=late?'Le temps est écoulé':s===n?'Sans faute':'Victime prise en charge';$('sc').textContent=s+' sur '+n;
- $('em').textContent=late?'Les bons gestes doivent venir vite. Rejoue pour les rendre automatiques.':(s===n?'Tous les bons gestes du premier coup':'Bons gestes trouvés du premier coup')+(st.free?'.':`, en ${fmt(180-st.left)} pénalités comprises.`);
+ $('et').textContent=t(late?'late':s===n?'perfect':'done');$('sc').textContent=t('of',{s,n});
+ $('em').textContent=late?t('lateT'):t('some')+'. '+(st.free?'':t('time',{t:fmt(180-st.left)}));const lq=loc(g).q,fq=frg(g).q;
  const r=late&&!st.errs.includes(st.i)?[...st.errs,st.i]:st.errs;
- $('errs').innerHTML=r.map(i=>`<li><b>${g.q[i][1]}</b>${g.q[i][2]}. ${g.q[i][3]}</li>`).join('');show('end');$('et').focus({preventScroll:true})}
+ $('errs').innerHTML=r.map(i=>`<li><b>${lq[i][0]}</b>${lq[i][1]}<br>${lq[i][2]}${two(fq[i][1]+'. '+fq[i][2])}</li>`).join('');show('end');$('et').focus({preventScroll:true})}
 $('heroart').innerHTML=art.hero();
 $('m-maison').onclick=()=>{mode='maison';cards()};$('m-pro').onclick=()=>{mode='pro';cards()};
 $('cards').onclick=e=>{const b=e.target.closest('[data-g]');if(b)start(b.dataset.g)};
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pick(+b.dataset.k)};
-$('next').onclick=next;$('mute').onclick=()=>setSnd(!snd);$('son').onchange=e=>setSnd(e.target.checked);$('son').checked=snd;$('mute').setAttribute('aria-pressed',snd);$('quit').onclick=home;$('back').onclick=home;$('again').onclick=()=>start(st.id);
-const boot=d=>{if(d&&d.mode){mode=d.mode;$('nochrono').checked=!!d.free}cards();if(d&&d.st&&games.some(g=>g.id===d.st.id)){st=d.st;$('scene').innerHTML=art[G().a]();$('sname').textContent=G().n;if(st.over)finish(st.over===2);else{show('play');ask()}}};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.h){const k=+b.dataset.h;speak([[src().q[st.i][row(k)],$('o'+k)]])}else pick(+b.dataset.k)};
+$('next').onclick=next;$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b){setLang(b.dataset.l);$('langs').querySelector('[aria-pressed=true]').focus()}};$('hear').onclick=()=>talk?hush():readAll();$('fb').onclick=e=>{if(e.target.closest('#fbh'))readFb()};$('lire').onchange=e=>{try{localStorage.setItem('3min-lire',e.target.checked?'1':'0')}catch{}};try{$('lire').checked=localStorage.getItem('3min-lire')==='1'}catch{}$('mute').onclick=()=>setSnd(!snd);$('son').onchange=e=>setSnd(e.target.checked);$('son').checked=snd;$('mute').setAttribute('aria-pressed',snd);$('quit').onclick=home;$('back').onclick=home;$('again').onclick=()=>start(st.id);
+const boot=d=>{if(d&&d.mode){mode=d.mode;$('nochrono').checked=!!d.free}setLang(lang);if(d&&d.st&&games.some(g=>g.id===d.st.id)){st=d.st;$('scene').innerHTML=art[G().a]();$('sname').textContent=loc(G()).n;if(st.over)finish(st.over===2);else{show('play');ask()}}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,free:$('nochrono').checked,st}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }

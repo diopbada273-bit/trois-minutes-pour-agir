@@ -13,6 +13,12 @@ Jouer en ligne : https://diopbada273-bit.github.io/trois-minutes-pour-agir/
 
 Ou ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire. La musique et les effets sonores se coupent d'un bouton.
 
+## Langues et lecture
+
+Français, anglais, arabe, chinois et wolof. Chaque phrase peut être lue à voix haute avec la voix du téléphone.
+
+Les traductions sont dans le dossier `langues`, un fichier par langue. Elles ont été faites avec une IA et doivent être relues. Le wolof est un brouillon : le français reste affiché sous chaque phrase.
+
 ## Avertissement
 
 Prototype à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST. Principaux gestes comparés à la brochure INRS ED 4085. Projet indépendant de l'INRS.
