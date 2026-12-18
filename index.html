@@ -54,7 +54,7 @@ h1{font-size:clamp(36px,8vw,52px)}.intro{max-width:56ch;margin:10px 0 18px}
 <li><h3 data-t="S">Secourir</h3><p data-t="Sd">Fais le geste adapté, puis surveille la victime jusqu’à l’arrivée des secours.</p></li>
 </ol>
 <h3 class="nf" data-t="mc">Massage cardiaque selon l’âge</h3>
-<div class="ages"><div><h3 data-t="c1">Bébé de moins de 1 an</h3><p data-t="c1a">Avec les 2 pouces l’un sur l’autre, mains autour du thorax</p><p data-t="c1b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c1c">Enfoncer de 4 cm</p><p data-t="c1d">15 compressions, puis 2 insufflations</p></div><div><h3 data-t="c2">Enfant, de 1 an à la puberté</h3><p data-t="c2a">Avec 1 main</p><p data-t="c2b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c2c">Enfoncer d’environ 5 cm</p><p data-t="c2d">15 compressions, puis 2 insufflations</p></div><div><h3 data-t="c3">Adulte</h3><p data-t="c3a">Avec 2 mains</p><p data-t="c3b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c3c">Enfoncer de 5 à 6 cm</p><p data-t="c3d">30 compressions, puis 2 insufflations</p></div></div>
+<div class="ages"><div><h3 data-t="c1">Bébé : il tient sur ton avant-bras</h3><p data-t="c1a">Avec les 2 pouces l’un sur l’autre, mains autour du thorax</p><p data-t="c1b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c1c">Enfoncer d’environ 4 cm</p><p data-t="c1d">15 compressions, puis 2 insufflations</p></div><div><h3 data-t="c2">Enfant : il tient sur ta cuisse</h3><p data-t="c2a">Avec 1 main</p><p data-t="c2b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c2c">Enfoncer d’environ 5 cm</p><p data-t="c2d">15 compressions, puis 2 insufflations</p></div><div><h3 data-t="c3">Adulte</h3><p data-t="c3a">Avec 2 mains</p><p data-t="c3b">Au milieu de la poitrine, moitié basse du sternum</p><p data-t="c3c">Enfoncer d’environ 5 cm, sans dépasser 6 cm</p><p data-t="c3d">30 compressions, puis 2 insufflations</p></div></div>
 <p class="cf" data-t="cf">Pour tous : 100 à 120 compressions par minute, sans s’arrêter jusqu’à l’arrivée des secours.</p>
 <p class="cn" data-t="cn">Règles nationales françaises de juillet 2026. En formation SST, on enseigne encore, pour l’enfant et le bébé, 5 insufflations au départ et, pour le bébé, la méthode à 2 doigts. À l’examen, suis ton formateur.</p>
 <h3 class="nf" data-t="fr">Numéros d’urgence en France</h3>
@@ -62,7 +62,7 @@ h1{font-size:clamp(36px,8vw,52px)}.intro{max-width:56ch;margin:10px 0 18px}
 </div></section>
 <div class="wrap foot">
 <p><strong data-t="urg">Urgence réelle en France ? Quitte le jeu et appelle le 15, le 18 ou le 112.</strong></p>
-<p data-t="foot">Prototype de révision, à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST.</p><p lang="fr" dir="ltr">Repères : brochure INRS ED 4085 (révisée en mars 2026) et évolutions nationales « Premiers secours citoyen » de juillet 2026. Projet indépendant de l’INRS et du ministère de l’Intérieur.</p>
+<p data-t="foot">Prototype de révision, à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST.</p><p lang="fr" dir="ltr">Repères : références techniques nationales « Premiers secours citoyen », ministère de l’Intérieur, juillet 2026, et brochure INRS ED 4085, mars 2026. Projet indépendant de l’INRS et du ministère de l’Intérieur.</p>
 </div>
 </main>
 
@@ -121,10 +121,10 @@ art.hero=()=>`<svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMax slice" ro
 const P='Protéger',E='Examiner',A='Faire alerter',S='Secourir';
 const games=[
 {id:"etouffe",m:"maison",a:"table",n:"Étouffement à table",d:"En plein repas, ton oncle porte les mains à sa gorge.",q:[
-[E,"Ton oncle se tient la gorge et ne fait plus aucun bruit. Que fais-tu d’abord ?","Je lui demande : « Tu t’étouffes ? Tu peux parler ? »","S’il ne peut ni parler ni tousser, l’obstruction est totale : il faut agir tout de suite. S’il tousse, on l’encourage à tousser."],
+[E,"Ton oncle se tient la gorge et ne fait plus aucun bruit. Que fais-tu d’abord ?","Je lui demande : « Tu t’étouffes ? Essaie de tousser ! »","S’il ne peut ni parler ni tousser, l’obstruction est totale : il faut agir tout de suite. S’il tousse, on l’encourage à tousser."],
 [A,"Il ne peut ni parler ni tousser. Ta cousine est à côté.","« Appelle le 15 et dis qu’il s’étouffe, moi je m’occupe de lui »","Une personne alerte, l’autre agit. Donner un ordre clair à quelqu’un évite que tout le monde attende."],
 [S,"Quel est ton premier geste ?","De 1 à 5 claques fortes dans le dos, entre les omoplates","On le penche en avant et on soutient sa poitrine. On s’arrête dès que l’objet sort."],
-[S,"Les claques n’ont rien donné. Et maintenant ?","Je passe derrière lui et je fais des compressions abdominales","C’est la manœuvre de Heimlich. Pour une femme enceinte ou une personne obèse, on comprime la poitrine. Un bébé a un geste adapté : il se tient sur l’avant-bras."],
+[S,"Les claques n’ont rien donné. Et maintenant ?","Je passe derrière lui et je fais des compressions abdominales","C’est la manœuvre de Heimlich. Pour une femme enceinte ou une personne obèse, on comprime la poitrine. Un bébé a un geste adapté : il se tient sur l’avant-bras. Fais de 1 à 5 compressions, puis recommence les claques, en alternance, jusqu’à ce qu’il respire. S’il perd connaissance, commence le massage cardiaque."],
 [S,"L’aliment est sorti, il respire. On fait quoi ?","Je le rassure, je le surveille et je demande un avis médical","Les compressions abdominales peuvent causer des lésions internes : il doit voir un médecin."]]},
 {id:"brulure",m:"maison",a:"cuisine",n:"Huile en feu",d:"La poêle a pris feu et ton frère s’est brûlé la main.",q:[
 [P,"L’huile brûle dans la poêle. Ton premier réflexe ?","Je coupe le feu et j’étouffe la flamme avec un couvercle","Sans air, la flamme meurt. Si ce n’est plus possible sans danger : on sort, on ferme la porte et on appelle le 18."],
@@ -146,14 +146,14 @@ const games=[
 {id:"coupe",m:"pro",a:"hotel",n:"Coupure en cuisine",d:"Un cuisinier s’est ouvert l’avant-bras sur la trancheuse.",q:[
 [P,"La trancheuse tourne encore et il y a du sang au sol.","J’arrête la machine, je la débranche et je mets des gants","On supprime le danger d’abord. Les gants te protègent du sang."],
 [E,"Le torchon sur son bras est trempé en quelques secondes.","C’est un saignement abondant : j’agis tout de suite","Un tissu imbibé de sang en quelques secondes est un signe d’urgence vitale."],
-[S,"Que fais-tu ?","J’appuie fort sur la plaie avec la paume et je l’allonge","La pression directe arrête la plupart des saignements. Allongé, il supporte mieux la perte de sang. Couvre-le pour qu’il n’ait pas froid."],
+[S,"Que fais-tu ?","J’appuie fort sur la plaie avec la paume et je l’allonge","La pression directe arrête la plupart des saignements. Allongé, il supporte mieux la perte de sang. Couvre-le pour qu’il n’ait pas froid. S’il en est capable, il peut appuyer lui-même."],
 [A,"Un collègue te regarde, paniqué.","« Toi, préviens le PC ou le 15, et reviens me dire que c’est fait »","Désigner une personne et lui demander de revenir confirme que l’alerte est passée."],
-[S,"Tu appuies fort, mais ça continue de couler.","Je pose un garrot au-dessus de la plaie et je note l’heure","Entre la plaie et le cœur, jamais sur une articulation. On ne le desserre pas : seul un médecin décide."]]},
+[S,"Tu appuies fort, mais ça continue de couler.","Je pose un garrot au-dessus de la plaie et je note l’heure","Entre la plaie et le cœur, jamais sur une articulation. On ne le desserre pas : seul un médecin décide. Place-le à 5 à 7 cm de la plaie."]]},
 {id:"escalier",m:"pro",a:"escalier",n:"Chute dans l’escalier",d:"Un client vient de tomber de plusieurs marches.",q:[
 [P,"Il est en bas des marches et des gens continuent de descendre.","Je bloque le passage et je regarde ce qui l’a fait tomber","Une marche mouillée ou cassée peut faire une autre victime."],
 [E,"Il ne répond pas. Ensuite ?","Je libère ses voies respiratoires et je vérifie qu’il respire","Tête basculée doucement en arrière, menton levé, 10 secondes au plus."],
 [A,"Il respire. Que faut-il dire à l’alerte ?","Le lieu, une chute dans l’escalier, il est inconscient et il respire","« Chute » et « respire » sont essentiels : les secours préparent leur matériel selon ton bilan."],
-[S,"Il respire toujours. Comment l’installes-tu ?","Je le laisse sur le dos, tête en arrière, et je surveille","Après un choc, on limite les mouvements et on garde ses voies respiratoires libres. Le 15 peut te donner d’autres consignes. S’il vomit, tourne-le sur le côté."],
+[S,"Il respire toujours. Comment l’installes-tu ?","Je le laisse sur le dos, tête en arrière, et je surveille","Après un choc, on limite les mouvements et on garde ses voies respiratoires libres. Le 15 peut te donner d’autres consignes. S’il vomit, tourne-le sur le côté. Garde la tête, le cou et le dos bien alignés."],
 [S,"Sa respiration s’arrête.","Je commence le massage cardiaque et je fais prévenir le 15","Le risque vital passe avant la blessure du dos. On demande aussi le défibrillateur."]]}];
 /* --- son : tout est synthétisé, aucun fichier audio --- */
 let ac,bus,mus,noise,step=0,when=0,loop=0,snd=true;

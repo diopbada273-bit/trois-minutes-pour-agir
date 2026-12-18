@@ -2,12 +2,12 @@
    Ordre des phrases : [question, bon réflexe, explication] */
 (window.LANGUES=window.LANGUES||{}).en={nom:"English",voix:"en-GB",ui:{
 mc:"Chest compressions by age",
-c1:"Baby under 1 year",
+c1:"Baby: fits along your forearm",
 c1a:"With both thumbs, one on top of the other, hands around the chest",
 c1b:"Middle of the chest, lower half of the breastbone",
-c1c:"Press down 4 cm",
+c1c:"Press down about 4 cm",
 c1d:"15 compressions, then 2 breaths",
-c2:"Child, from 1 year to puberty",
+c2:"Child: fits across your thigh",
 c2a:"With 1 hand",
 c2b:"Middle of the chest, lower half of the breastbone",
 c2c:"Press down about 5 cm",
@@ -15,7 +15,7 @@ c2d:"15 compressions, then 2 breaths",
 c3:"Adult",
 c3a:"With 2 hands",
 c3b:"Middle of the chest, lower half of the breastbone",
-c3c:"Press down 5 to 6 cm",
+c3c:"Press down about 5 cm, never more than 6 cm",
 c3d:"30 compressions, then 2 breaths",
 cn:"French national rules of July 2026. Workplace (SST) courses still teach 5 initial breaths for children and babies, and the 2-finger method for babies. For the exam, follow your trainer.",
 cf:"For everyone: 100 to 120 compressions per minute, without stopping until help arrives.",
@@ -68,10 +68,10 @@ ref:"The right reflexes, in order",
 miss:"To review"},
 g:{
 etouffe:{n:"Choking at the table",d:"During a meal, your uncle grabs his throat.",q:[
-["Your uncle is holding his throat and makes no sound at all. What do you do first?","I ask him: “Are you choking? Can you speak?”","If he can neither speak nor cough, the airway is fully blocked: act now. If he is coughing, encourage him to cough."],
+["Your uncle is holding his throat and makes no sound at all. What do you do first?","I ask him: “Are you choking? Try to cough!”","If he can neither speak nor cough, the airway is fully blocked: act now. If he is coughing, encourage him to cough."],
 ["He can neither speak nor cough. Your cousin is next to you.","“Call 15 and say he is choking, I’ll take care of him”","One person calls, the other acts. A clear instruction to one person stops everyone from waiting."],
 ["What is your first action?","1 to 5 firm slaps on the back, between the shoulder blades","Lean him forward and support his chest. Stop as soon as the object comes out."],
-["The back slaps did not work. What now?","I stand behind him and give abdominal thrusts","This is the Heimlich manoeuvre. For a pregnant or obese person, press on the chest instead. A baby needs a special technique, held along your forearm."],
+["The back slaps did not work. What now?","I stand behind him and give abdominal thrusts","This is the Heimlich manoeuvre. For a pregnant or obese person, press on the chest instead. A baby needs a special technique, held along your forearm. Give 1 to 5 thrusts, then go back to the back slaps, alternating until he breathes. If he loses consciousness, start chest compressions."],
 ["The food is out and he is breathing. What next?","I reassure him, watch him and ask for medical advice","Abdominal thrusts can cause internal injuries: a doctor must see him."]]},
 brulure:{n:"Oil on fire",d:"The pan caught fire and your brother burned his hand.",q:[
 ["The oil is burning in the pan. Your first reflex?","I turn off the heat and smother the flame with a lid","Without air, the flame dies. If it is no longer safe to do this: get out, close the door and call 18."],
@@ -93,12 +93,12 @@ elec:{n:"Electrical room",d:"During your patrol: a red light, an electrician on 
 coupe:{n:"Kitchen cut",d:"A cook has cut open his forearm on the slicer.",q:[
 ["The slicer is still running and there is blood on the floor.","I stop the machine, unplug it and put on gloves","Remove the danger first. Gloves protect you from blood."],
 ["The cloth on his arm is soaked within seconds.","This is heavy bleeding: I act at once","A cloth soaked with blood in seconds is a sign of a life-threatening emergency."],
-["What do you do?","I press hard on the wound with my palm and lay him down","Direct pressure stops most bleeding. Lying down, he copes better with blood loss. Cover him to keep him warm."],
+["What do you do?","I press hard on the wound with my palm and lay him down","Direct pressure stops most bleeding. Lying down, he copes better with blood loss. Cover him to keep him warm. If he is able to, he can press on it himself."],
 ["A colleague is watching you, panicking.","“You, call the control room or 15, then come back and tell me it’s done”","Pointing to one person and asking them to come back confirms that the call was made."],
-["You are pressing hard, but it keeps bleeding.","I put a tourniquet above the wound and note the time","Between the wound and the heart, never on a joint. Do not loosen it: only a doctor decides."]]},
+["You are pressing hard, but it keeps bleeding.","I put a tourniquet above the wound and note the time","Between the wound and the heart, never on a joint. Do not loosen it: only a doctor decides. Place it 5 to 7 cm from the wound."]]},
 escalier:{n:"Fall on the stairs",d:"A customer has just fallen down several steps.",q:[
 ["He is at the bottom of the stairs and people keep coming down.","I block the way and look for what made him fall","A wet or broken step can make another victim."],
 ["He does not respond. What next?","I open his airway and check that he is breathing","Tilt the head back gently, chin up, 10 seconds at most."],
 ["He is breathing. What must you say when calling for help?","The place, a fall on the stairs, he is unconscious and breathing","“Fall” and “breathing” are essential: help prepares according to your report."],
-["He is still breathing. How do you position him?","I leave him on his back, head tilted back, and watch him","After a blow, limit movement and keep the airway open. The 15 operator may give you other instructions. If he vomits, turn him on his side."],
+["He is still breathing. How do you position him?","I leave him on his back, head tilted back, and watch him","After a blow, limit movement and keep the airway open. The 15 operator may give you other instructions. If he vomits, turn him on his side. Keep the head, neck and back in line."],
 ["He stops breathing.","I start chest compressions and have 15 updated","The threat to life comes before the back injury. Ask for the defibrillator too."]]}}};

@@ -2,12 +2,12 @@
    Ordre des phrases : [question, bon réflexe, explication] */
 (window.LANGUES=window.LANGUES||{}).wo={nom:"Wolof",brouillon:true,ui:{
 mc:"Bës dënn bi, ni at yi tollu",
-c1:"Liir bu matul 1 at",
+c1:"Liir : mën na tëdd ci sa përëg",
 c1a:"Ak ñaari baaraam yu mag yi, kenn ci kaw ka ca des, loxo yi wër dënn bi",
 c1b:"Ci digg dënn bi, ci wàllu suufu yax bi",
-c1c:"Bës ba 4 cm",
+c1c:"Bës lu tollu ci 4 cm",
 c1d:"Bës 15 yoon, ba noppi wal ngelaw 2 yoon",
-c2:"Xale, 1 at ba mu mat mag",
+c2:"Xale : mën na tëdd ci sa pooj",
 c2a:"Ak 1 loxo",
 c2b:"Ci digg dënn bi, ci wàllu suufu yax bi",
 c2c:"Bës lu tollu ci 5 cm",
@@ -15,7 +15,7 @@ c2d:"Bës 15 yoon, ba noppi wal ngelaw 2 yoon",
 c3:"Mag",
 c3a:"Ak 2 loxo",
 c3b:"Ci digg dënn bi, ci wàllu suufu yax bi",
-c3c:"Bës 5 ba 6 cm",
+c3c:"Bës lu tollu ci 5 cm, bu mu ëpp 6 cm",
 c3d:"Bës 30 yoon, ba noppi wal ngelaw 2 yoon",
 cn:"Sàrt yu Farãs yu sulet 2026. Ci njàngum SST, ñu ngi jàngale ba léegi 5 ngelaw ci njëlbéen ngir xale ak liir, ak 2 baaraam ngir liir. Ci examen bi, toppal sa jàngalekat.",
 cf:"Ñépp : 100 ba 120 bës ci simili bi, bul taxaw ba ndimbal li ñëw.",
@@ -68,10 +68,10 @@ ref:"Jéf yu baax yi, ni ñu toppalantee",
 miss:"Xoolaat ko"},
 g:{
 etouffe:{n:"Lekk bu fatt",d:"Ci lekk gi, sa nijaay jàpp na baatam.",q:[
-["Sa nijaay jàpp na baatam te du wax dara. Lan ngay jëkk a def ?","Dama koy laaj : « Ndax danga fatt ? Mën nga wax ? »","Su mënul wax, mënul sëqët, ngelaw li du jaar : jëfal léegi. Su dee sëqët, nga ne ko mu gën a sëqët."],
+["Sa nijaay jàpp na baatam te du wax dara. Lan ngay jëkk a def ?","Dama koy laaj : « Ndax danga fatt ? Jéemal a sëqët ! »","Su mënul wax, mënul sëqët, ngelaw li du jaar : jëfal léegi. Su dee sëqët, nga ne ko mu gën a sëqët."],
 ["Mënul wax, mënul sëqët. Sa doomu nijaay a ngi ci sa wet.","« Wool 15, nga ne leen dafa fatt, man maa ngi koy dimbali »","Kenn di woo, kenn di jëf. Nit ki ngay yebal, joxoñal ko."],
 ["Lan mooy jéf bi njëkk ?","Dóor ko ci gannaaw 1 ba 5 yoon, ci diggante mbagg yi, mu am doole","Sëggal ko ci kanam te téye dënnam. Taxawal su li fatt génnee."],
-["Dóor yi amal-uñu njariñ. Léegi nag ?","Dama taxaw ci gannaawam, bës biiram ak doole","Loolu mooy Heimlich. Jigéen ju ëmb walla ku yaram wu bari, dënn bi lañuy bës. Liir am na jéfam bopp."],
+["Dóor yi amal-uñu njariñ. Léegi nag ?","Dama taxaw ci gannaawam, bës biiram ak doole","Loolu mooy Heimlich. Jigéen ju ëmb walla ku yaram wu bari, dënn bi lañuy bës. Liir am na jéfam bopp. Bësal 1 ba 5 yoon, nga dellu dóor gannaaw gi, di ko wecci ba muy noyyi. Su xëmee, tàmbalil bës dënn bi."],
 ["Lekk gi génn na, mu ngi noyyi. Lan lañuy def ?","Dama dalal xelam, di ko xool, laaj doktoor","Bës biir bi mën na gaañ ci biir : doktoor war na ko gis."]]},
 brulure:{n:"Diwlin buy tàkk",d:"Saafukaay bi tàkk na, sa mag lakk na loxoom.",q:[
 ["Diwlin gi a ngi tàkk. Lan ngay jëkk a def ?","Dama fey furno bi, tëj saafukaay bi ak kubéer","Su amul ngelaw, safara si fey. Su wóoratul : génnal, tëjal bunt bi, woo 18."],
@@ -93,12 +93,12 @@ elec:{n:"Néegu kuraŋ bi",d:"Ci sa ronde : làmp bu xonk, elektrisiyee bu daanu
 coupe:{n:"Dagg-dagg ci waañ wi",d:"Toggkat bi dagg na loxoom ci masin bi.",q:[
 ["Masin baa ngi wër ba léegi, deret a ngi ci suuf.","Dama taxawal masin bi, dindi piriis bi, sol gã","Dindil xaj mi njëkk. Gã yi dañu lay aar ci deret ji."],
 ["Sagar bi ci loxoom tooy na ak deret ci ay saa.","Deret ju bari la : damay jëf ci saa si","Sagar su tooy ak deret ci ay saa, bakkan baa ngi ci xaj."],
-["Lan ngay def ?","Dama bës góom bi ak sama loxo bu am doole, tëral ko","Bës ci kaw góom bi mooy faral di taxawal deret ji. Su tëddee moo gën ci moom. Muural ko ngir mu bañ a sedd."],
+["Lan ngay def ?","Dama bës góom bi ak sama loxo bu am doole, tëral ko","Bës ci kaw góom bi mooy faral di taxawal deret ji. Su tëddee moo gën ci moom. Muural ko ngir mu bañ a sedd. Su ko mënee, moom ci boppam mën na bës góom bi."],
 ["Sa naataangoo a ngi lay xool, mu tiit.","« Yow, wool PC bi walla 15, nga ñëw wax ma ne def nga ko »","Tànnal kenn te nga ne ko mu dellusi : noonu nga xam ne woo na."],
-["Yaa ngi bës ak doole, waaye deret jaa ngi génn ba léegi.","Dama takk garo ci kaw góom bi, bind waxtu wi","Ci diggante góom bi ak xol bi, bu mu nekk ci conc walla óom. Bul ko yewwi : doktoor rekk a ko mën."]]},
+["Yaa ngi bës ak doole, waaye deret jaa ngi génn ba léegi.","Dama takk garo ci kaw góom bi, bind waxtu wi","Ci diggante góom bi ak xol bi, bu mu nekk ci conc walla óom. Bul ko yewwi : doktoor rekk a ko mën. Teg ko 5 ba 7 cm ci góom bi."]]},
 escalier:{n:"Daanu ci eskalye",d:"Benn kiliyaan daanu na ci eskalye bi.",q:[
 ["Mu ngi ci suufu eskalye bi, nit ñaa ngi wàcc ba léegi.","Dama tëj yoon wi, seet li ko daaneel","Eskalye bu tooy walla bu damm mën na daaneel keneen."],
 ["Tontuwul. Lan moo ci topp ?","Dama ubbi yoonu noyyi bi, seet ndax dafay noyyi","Dëppal bopp bi ci gannaaw ndànk, yëkkati sikkim bi, bu ëpp 10 saa."],
 ["Mu ngi noyyi. Lan ngay wax soo wootee ?","Bérab bi, daanu na ci eskalye, dafa xëm te mu ngi noyyi","« Daanu » ak « noyyi » am nañu solo lool ngir ñi koy wallusi."],
-["Mu ngi noyyi ba léegi. Naka nga koy tëral ?","Dama koy bàyyi ci ndiggam, bopp bi dëpp ci gannaaw, di ko xool","Ku daanu, bul ko yëngal lu bari, te bàyyil yoonu noyyi bi ubbeeku. 15 mën na la wax leneen. Su waccoo, tëral ko ci wet."],
+["Mu ngi noyyi ba léegi. Naka nga koy tëral ?","Dama koy bàyyi ci ndiggam, bopp bi dëpp ci gannaaw, di ko xool","Ku daanu, bul ko yëngal lu bari, te bàyyil yoonu noyyi bi ubbeeku. 15 mën na la wax leneen. Su waccoo, tëral ko ci wet. Nanga bàyyi bopp bi, baat bi ak ndigg li ñu jub."],
 ["Bàyyi na noyyi.","Dama tàmbali bës dënnam, yebal kenn mu wax ko 15","Bakkan bi moo jiitu ndigg li. Laajal itam defibrilatër bi."]]}}};
