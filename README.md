@@ -21,6 +21,6 @@ Les traductions sont dans le dossier `langues`, un fichier par langue. Elles ont
 
 ## Avertissement
 
-Prototype à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST. Principaux gestes comparés à la brochure INRS ED 4085. Projet indépendant de l'INRS.
+Prototype à faire valider par un formateur. Il ne remplace pas une formation et ne délivre pas de certificat SST. Repères : brochure INRS ED 4085 (mars 2026) et évolutions nationales « Premiers secours citoyen » de juillet 2026. Projet indépendant de l'INRS et du ministère de l'Intérieur.
 
 En cas d'urgence réelle, appeler le 15, le 18 ou le 112.
