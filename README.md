@@ -9,7 +9,9 @@ Jeu de révision des gestes de premiers secours, jouable sur téléphone. Le jou
 
 ## Lancer le jeu
 
-Ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire.
+Jouer en ligne : https://diopbada273-bit.github.io/trois-minutes-pour-agir/
+
+Ou ouvrir `index.html` dans un navigateur. Aucune installation n'est nécessaire. La musique et les effets sonores se coupent d'un bouton.
 
 ## Avertissement
 
