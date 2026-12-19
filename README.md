@@ -1,11 +1,12 @@
 # Trois minutes pour agir
 
-Jeu de révision des gestes de premiers secours, jouable sur téléphone. Toutes les réponses proposées sont de bons gestes : le joueur choisit celui à faire tout de suite (protéger, examiner, faire alerter, secourir), avant la fin d'un chrono de trois minutes. Un mode « Apprendre les réflexes » les montre dans l'ordre.
+Jeu de révision des gestes de premiers secours, jouable sur téléphone. À chaque question, le joueur choisit le geste à faire tout de suite (protéger, examiner, faire alerter, secourir), avant la fin d'un chrono de trois minutes. Le jeu indique aussitôt si la réponse est juste ou fausse et affiche la bonne réponse. Un mode « Apprendre les réflexes » les montre dans l'ordre.
 
 ## Situations
 
 - **À la maison** : étouffement à table, huile en feu, proche qui ne répond plus
 - **Au travail** : électricien au sol, coupure en cuisine, chute dans l'escalier
+- **Quiz** : 10 questions à choix multiples, avec une, plusieurs ou aucune bonne réponse, et un conseil à chaque fois
 
 ## Lancer le jeu
 
